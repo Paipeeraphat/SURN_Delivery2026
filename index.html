@@ -11314,12 +11314,20 @@
                         }
                     }, n)
                 }
-                ));
+                ))
+                  , P = a && "admin" !== a.role && React.createElement("select", {
+                    value: a.shop_id || "",
+                    onChange: async e => {
+                        const t = (await sb.rpc("set_my_shop", { p_shop_id: Number(e.target.value) })).error;
+                        t ? nA("⚠️ " + t.message) : (yr(null), await rA({ id: a.id, email: a.email }))
+                    },
+                    style: { ...ist, margin: "0 0 12px" }
+                }, SHOPS.map(e => React.createElement("option", { key: e.id, value: e.id }, e.name)));
                 return "menu" === pr ? React.createElement("div", {
                     style: {
                         padding: 16
                     }
-                }, A, ( () => {
+                }, A, P, ( () => {
                     const e = "admin" === (null == a ? void 0 : a.role) ? Rr : null == a ? void 0 : a.shop_id
                       , t = SHOPS.find(t => t.id === e)
                       , n = {
@@ -11585,7 +11593,7 @@
                     style: {
                         padding: 16
                     }
-                }, A, React.createElement("div", {
+                }, A, P, React.createElement("div", {
                     style: {
                         background: "linear-gradient(135deg," + K.gdd + "," + K.g + ")",
                         borderRadius: 20,
